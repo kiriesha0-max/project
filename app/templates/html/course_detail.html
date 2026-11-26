@@ -1,0 +1,172 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.title }} — Лекторий</title>
+    <link rel="icon" href="{% static 'img/logo.png' %}" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'CSS/base.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/catalog.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/course.css' %}">
+</head>
+
+<body>
+    <header>
+        <nav class="nav">
+            <div class="logo">
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'img/logo.png' %}" alt="" width="40" height="40">
+                    <span>Лекторий</span>
+                </a>
+            </div>
+            <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="menu">
+                <div class="help">
+                <a href="{% url 'catalog' %}">Каталог</a>
+                <a href="{% url 'about' %}">О платформе</a>
+                </div>
+                <form class="search_form" action="{% url 'search' %}" method="get">
+                    <input type="search" name="q" placeholder="Поиск курсов" aria-label="Поиск курсов" autocomplete="off"
+                        maxlength="100" data-live-search="{% url 'search_api' %}">
+                    <button type="submit">Найти</button>
+                    <div class="live_results" hidden></div>
+                </form>
+                <div class="help">
+                    {% if user.is_authenticated %}
+                    <div class="user_menu">
+                        <button class="avatar_btn" type="button" aria-label="Меню профиля" aria-expanded="false">
+                            {% if user.profile.avatar %}
+                            <img class="avatar_mini" src="{{ user.profile.avatar.url }}" alt="" width="40" height="40">
+                            {% else %}
+                            <span class="avatar_mini avatar_letter">{{ user.username|first|upper }}</span>
+                            {% endif %}
+                        </button>
+                        <div class="user_dropdown">
+                            <a href="{% url 'profile' %}">Профиль</a>
+                            <form action="{% url 'logout' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="link_btn">Выйти</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{% url 'login' %}">Войти</a>
+                    <a href="{% url 'register' %}">Регистрация</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% if messages %}
+        <section class="messages">
+            {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <h1>{{ course.title }}</h1>
+        {% if not course.is_published %}<p class="notice">Курс ещё не опубликован: его видите только вы и администратор.</p>{% endif %}
+
+        <div class="flex_game">
+            <div class="game">
+                <div class="game_img">
+                    {% if course.cover %}
+                    <img src="{{ course.cover.url }}" alt="Обложка курса «{{ course.title }}»" width="640" height="360">
+                    {% else %}
+                    <img src="{% static 'img/no_cover.svg' %}" alt="" width="640" height="360">
+                    {% endif %}
+                </div>
+                <section class="info">
+                    <h2>О курсе</h2>
+                    <div class="text">{{ course.description|linebreaks }}</div>
+                </section>
+            </div>
+
+            <aside class="mini_info">
+                <div class="mini_info_sticky">
+                    <h2>Сведения о курсе</h2>
+                    <div class="flex_mini_info"><p>Преподаватель</p> <span>{{ course.teacher.get_full_name|default:course.teacher.username }}</span></div>
+                    <div class="flex_mini_info"><p>Категории</p> <span>{% for c in course.categories.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></div>
+                    <div class="flex_mini_info"><p>Уровень</p> <span>{{ course.get_level_display }}</span></div>
+                    <div class="flex_mini_info"><p>Длительность</p> <span>{{ course.duration_hours }} ч</span></div>
+                    <div class="flex_mini_info"><p>Уроков</p> <span>{{ lessons_total }}</span></div>
+                    <div class="flex_mini_info"><p>Студентов</p> <span>{{ students_count }}</span></div>
+                    <div class="flex_mini_info"><p>Создан</p> <span>{{ course.created_at|date:"d.m.Y" }}</span></div>
+
+                    <div class="buy">
+                        {% if course.price %}<h4>{{ course.price|floatformat:"-2" }}₽</h4>{% else %}<span>Бесплатно</span>{% endif %}
+                    </div>
+
+                    {% if enrollment %}
+                    <p class="enrolled">Вы записаны на этот курс</p>
+                    {% elif user.is_authenticated %}
+                    <form method="post" action="{% url 'enroll' course.pk %}">
+                        {% csrf_token %}
+                        <button class="btn" type="submit">Записаться на курс</button>
+                    </form>
+                    {% else %}
+                    <a class="btn" href="{% url 'login' %}?next={{ request.path }}">Войти, чтобы записаться</a>
+                    {% endif %}
+                </div>
+            </aside>
+        </div>
+
+        <section class="program">
+            <h2>Программа курса</h2>
+            <div class="ozuv_flex">
+                {% for module in modules %}
+                <article class="ozuv">
+                    <h3>{{ module.order }}. {{ module.title }}</h3>
+                    <ol>
+                        {% for lesson in module.lessons.all %}
+                        <li>{{ lesson.title }}</li>
+                        {% endfor %}
+                    </ol>
+                </article>
+                {% empty %}
+                <p class="empty">Программа курса пока не заполнена.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer_cont">
+            <div class="text_footer">
+                <h2>Платформа</h2>
+                <p><a href="{% url 'catalog' %}">Каталог курсов</a></p>
+                <p><a href="{% url 'about' %}">О платформе</a></p>
+            </div>
+            <div class="text_footer">
+                <h2>Студентам</h2>
+                {% if user.is_authenticated %}
+                <p><a href="{% url 'profile' %}">Мои курсы</a></p>
+                {% else %}
+                <p><a href="{% url 'register' %}">Регистрация</a></p>
+                <p><a href="{% url 'login' %}">Вход</a></p>
+                {% endif %}
+            </div>
+            <div class="contact_footer">
+                <h2>Контакты</h2>
+                <p>Техническая поддержка:</p>
+                <p>help@lektoriy.local</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'script/nav.js' %}"></script>
+    <script src="{% static 'script/live_search.js' %}"></script>
+</body>
+
+</html>

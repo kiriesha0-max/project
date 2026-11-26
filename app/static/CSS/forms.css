@@ -1,0 +1,173 @@
+.form_card {
+    max-width: 620px;
+    margin-top: 20px;
+    padding: 24px;
+    background: var(--panel);
+    border-radius: var(--radius);
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text2);
+    font-size: 15px;
+}
+
+.req {
+    color: var(--accent);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="password"],
+.field input[type="number"],
+.field input[type="search"],
+.field select,
+.field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--dark);
+    color: var(--text);
+    font: inherit;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.field input[type="file"] {
+    color: var(--text2);
+    max-width: 100%;
+}
+
+.field ul {
+    list-style: none;
+}
+
+.field ul li label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+}
+
+.field input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+}
+
+.help_text {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.help_text ul {
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.error {
+    margin-top: 6px;
+    color: var(--danger);
+    font-size: 14px;
+}
+
+.has_error input,
+.has_error select,
+.has_error textarea,
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.form_errors {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-left: 4px solid var(--danger);
+    background: var(--card);
+    border-radius: var(--radius);
+    color: var(--danger);
+}
+
+.form_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.form_links {
+    margin-top: 16px;
+    color: var(--muted);
+}
+
+.static_text {
+    max-width: 760px;
+    margin-top: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.static_text h2 {
+    margin: 25px 0 10px;
+    color: var(--text);
+}
+
+.static_text ul {
+    padding-left: 22px;
+}
+
+.static_text .about_cta {
+    margin-top: 48px;
+}
+
+.form_card {
+    border: 1px solid var(--line);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="password"],
+.field input[type="number"],
+.field input[type="search"],
+.field select,
+.field textarea {
+    background: #fff;
+    color: var(--text);
+}
+
+.center {
+    text-align: center;
+}
+
+.center_card {
+    margin: 20px auto 0;
+    width: 100%;
+    max-width: 460px;
+}
+
+.btn_wide {
+    width: 100%;
+}
+
+.form_links {
+    text-align: center;
+}

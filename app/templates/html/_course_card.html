@@ -1,0 +1,20 @@
+{% load static %}
+<article class="game_small">
+    <a href="{% url 'course_detail' course.pk %}">
+        {% if course.cover %}
+        <img src="{{ course.cover.url }}" alt="Обложка курса «{{ course.title }}»" width="640" height="360"{% if lazy %} loading="lazy"{% endif %}>
+        {% else %}
+        <img src="{% static 'img/no_cover.svg' %}" alt="" width="640" height="360"{% if lazy %} loading="lazy"{% endif %}>
+        {% endif %}
+    </a>
+    <div class="cost">
+        <div class="buy">
+            {% if course.price %}<h4>{{ course.price|floatformat:"-2" }}₽</h4>{% else %}<span>Бесплатно</span>{% endif %}
+        </div>
+    </div>
+    <div class="card_body">
+        <h3><a href="{% url 'course_detail' course.pk %}">{{ course.title|truncatechars:60 }}</a></h3>
+        <p class="card_meta">{{ course.teacher.get_full_name|default:course.teacher.username }} · {{ course.get_level_display }} · {{ course.duration_hours }} ч</p>
+        <p class="card_students">{{ course.students }} студентов</p>
+    </div>
+</article>

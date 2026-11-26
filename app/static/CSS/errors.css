@@ -1,0 +1,57 @@
+.error_main {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: clamp(20px, 5vw, 72px);
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+}
+
+.error_card {
+    width: min(100%, 720px);
+    padding: clamp(24px, 6vw, 64px);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.error_code {
+    width: fit-content;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--accent_light);
+    color: #236c30;
+    font-weight: 700;
+}
+
+.error_card h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.15;
+}
+
+.error_description {
+    margin-top: 16px;
+    color: var(--text2);
+    line-height: 1.55;
+}
+
+.error_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 28px;
+}
+
+.error_search {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #236c30;
+    text-underline-offset: 3px;
+}

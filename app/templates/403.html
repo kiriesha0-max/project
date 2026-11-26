@@ -1,0 +1,11 @@
+{% extends "html/error_base.html" %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block code %}403{% endblock %}
+{% block heading %}Доступ запрещён{% endblock %}
+{% block description %}
+    {% if stale_form %}
+        Не удалось подтвердить отправку формы. Откройте страницу с формой заново и повторите действие.
+    {% else %}
+        Ваша учётная запись не может выполнить это действие. Проверьте, под каким аккаунтом вы вошли.
+    {% endif %}
+{% endblock %}

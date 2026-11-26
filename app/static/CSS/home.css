@@ -1,0 +1,134 @@
+.popular {
+    margin: 30px auto 0;
+}
+
+.popular h2 {
+    margin: 8px 0 12px 38px;
+}
+
+.popular_flex {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.slide.open {
+    display: flex;
+}
+
+.slide a.slide_link {
+    display: flex;
+    width: 100%;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.popular_img {
+    flex: 1 1 60%;
+    min-width: 0;
+}
+
+.popular_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+}
+
+.popular_flex_column {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 40%;
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--panel);
+}
+
+.popular_flex_column .slide_title {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.popular_flex_column .lead {
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.popular_flex_column h3 {
+    font-weight: 400;
+    margin: 5px 0 20px;
+    font-size: 16px;
+}
+
+.popular_flex_column .buy {
+    margin-top: auto;
+}
+
+.slider_left,
+.slider_right {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.slider_left {
+    margin-right: 10px;
+}
+
+.slider_right {
+    margin-left: 10px;
+}
+
+.slider_left:hover,
+.slider_right:hover {
+    background: var(--accent);
+    color: var(--on_accent);
+}
+
+@media screen and (max-width: 1023px) {
+    .slider_left,
+    .slider_right {
+        display: none;
+    }
+
+    .popular h2 {
+        margin-left: 0;
+    }
+
+    .popular_flex {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+    }
+
+    .slide {
+        display: flex;
+        flex: 0 0 90%;
+        scroll-snap-align: start;
+    }
+
+    .slide a.slide_link {
+        flex-direction: column;
+    }
+
+    .popular_flex_column h3,
+    .popular_flex_column .lead {
+        display: none;
+    }
+}

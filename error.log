@@ -1,0 +1,49 @@
+2026-11-26 01:43:52,432 WARNING django.request Not Found: /123
+2026-11-26 01:53:51,372 WARNING django.request Not Found: /favicon.ico
+2026-11-26 01:54:13,300 WARNING django.request Not Found: /course/30/
+2026-11-26 02:03:49,054 WARNING django.request Forbidden (Permission denied): /course/4/enroll/
+Traceback (most recent call last):
+  File "E:\django\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "E:\django\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "E:\django\venv\Lib\site-packages\django\views\decorators\http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "E:\django\project\app\views.py", line 164, in enroll
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+2026-11-26 02:28:18,462 WARNING django.request Method Not Allowed (GET): /course/4/enroll/
+2026-11-26 02:51:48,175 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 02:52:32,766 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 02:53:27,367 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 02:53:57,355 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 02:54:20,982 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 02:55:17,569 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 02:56:26,499 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 02:57:22,598 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:07:14,877 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:08:45,810 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:14:49,821 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:16:28,611 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:16:36,467 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:19:36,917 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:06,237 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:09,466 WARNING django.request Not Found: /robots.txt
+2026-11-26 03:20:10,896 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:10,901 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:11,417 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:34,826 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:39,211 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:40,175 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:41,573 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:20:42,266 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:22:02,090 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:22:05,210 WARNING django.request Not Found: /robots.txt
+2026-11-26 03:22:06,868 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:22:06,879 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 03:22:07,496 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 08:41:18,753 WARNING django.request Not Found: /favicon.ico
+2026-11-26 08:41:32,217 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 09:01:42,166 WARNING django.request Not Found: /a
+2026-11-26 09:07:53,185 WARNING django.request Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-11-26 09:27:06,731 WARNING django.request Not Found: /1

@@ -1,0 +1,206 @@
+.flex_game {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.game {
+    flex: 1 1 650px;
+    min-width: 0;
+}
+
+.game_img img {
+    width: 100%;
+    border-radius: var(--radius);
+}
+
+.info {
+    margin-top: 30px;
+}
+
+.info h2 {
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.text,
+.text p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.text p {
+    margin-bottom: 12px;
+}
+
+.mini_info {
+    flex: 0 0 300px;
+    width: 300px;
+}
+
+.mini_info_sticky {
+    position: sticky;
+    top: 10px;
+    padding: 18px;
+    background: var(--panel);
+    border-radius: var(--radius);
+}
+
+.mini_info h2 {
+    font-size: 1.05em;
+    margin-bottom: 8px;
+}
+
+.flex_mini_info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.flex_mini_info p {
+    color: var(--muted);
+}
+
+.flex_mini_info span {
+    color: var(--text2);
+    text-align: right;
+}
+
+.mini_info .buy {
+    margin-top: 18px;
+}
+
+.mini_info .btn,
+.mini_info form .btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.program {
+    margin-top: 40px;
+}
+
+.ozuv_flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    margin-top: 15px;
+}
+
+.ozuv {
+    flex: 1 1 calc(33.333% - 15px);
+    min-width: 240px;
+    padding: 20px;
+    background-color: var(--card);
+    border-radius: var(--radius);
+    color: var(--text2);
+}
+
+.ozuv h3 {
+    font-weight: 500;
+    font-size: 17px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--muted2);
+}
+
+.ozuv ol,
+.ozuv li,
+.ozuv li a,
+.ozuv li a:hover,
+.materials,
+.quiz_box,
+.notice {
+    margin-top: 15px;
+    padding: 12px 15px;
+    background: var(--card);
+    border-left: 4px solid #e0a800;
+    border-radius: var(--radius);
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    .game {
+        flex-basis: 440px;
+    }
+
+    .mini_info {
+        flex-basis: 250px;
+        width: 250px;
+    }
+
+    .ozuv {
+        flex-basis: calc(50% - 15px);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .flex_game {
+        flex-wrap: wrap-reverse;
+    }
+
+    .game,
+    .mini_info {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .mini_info_sticky {
+        position: static;
+    }
+
+    .ozuv {
+        flex-basis: 100%;
+    }
+}
+
+.mini_info_sticky,
+.ozuv {
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.ozuv h3 {
+    border-bottom-color: var(--line);
+}
+
+.info h2 {
+    border-bottom-color: var(--accent);
+}
+
+
+.ozuv ol {
+    padding-left: 20px;
+}
+
+.ozuv li {
+    min-height: 32px;
+    color: var(--text2);
+}
+
+.enrolled {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    background: var(--accent_light);
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.mini_info form .btn,
+.mini_info a.btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.info h2 {
+    border-bottom-color: var(--accent2);
+}
+
+.program h2 {
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent2);
+    display: inline-block;
+}

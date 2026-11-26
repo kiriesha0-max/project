@@ -1,0 +1,244 @@
+.games {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    margin-top: 25px;
+}
+
+.game_small {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+    min-width: 0;
+    background: var(--panel);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.game_small > a img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.cost {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: var(--panel);
+    border-radius: 0 0 var(--radius) 0;
+    padding: 6px 12px;
+}
+
+.card_body {
+    padding: 12px 14px 16px;
+}
+
+.card_body h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.card_body h3 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.card_body h3 a:hover {
+    color: var(--accent);
+}
+
+.card_meta {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.buy {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.buy span {
+    color: var(--on_accent);
+    background-color: var(--accent2);
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.buy h4 {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.section_head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--panel);
+    border-radius: var(--radius);
+}
+
+.filters .field {
+    flex: 1 1 170px;
+    margin: 0;
+}
+
+.filters_actions {
+    display: flex;
+    gap: 8px;
+}
+
+.found {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+.empty {
+    margin-top: 25px;
+    padding: 30px;
+    text-align: center;
+    background: var(--panel);
+    border-radius: var(--radius);
+    color: var(--muted);
+}
+
+.profile_head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 10px;
+    padding: 20px;
+    background: var(--panel);
+    border-radius: var(--radius);
+}
+
+.avatar,
+.avatar_stub {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar_stub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    background: var(--accent);
+    color: var(--on_accent);
+}
+
+.profile_head .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.my_course {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    margin-top: 10px;
+}
+
+.my_course .info_col {
+    flex: 1 1 260px;
+}
+
+.my_course h3 {
+    font-weight: 500;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.my_course h3 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    .game_small {
+        flex-basis: calc((100% - var(--gap)) / 2);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .game_small {
+        flex-basis: calc((100% - var(--gap)) / 2);
+    }
+
+    .profile_head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filters .field {
+        flex-basis: 100%;
+    }
+}
+
+@media screen and (max-width: 560px) {
+    .game_small {
+        flex-basis: 100%;
+    }
+
+    .footer_cont .text_footer {
+        width: 100%;
+    }
+}
+
+.game_small {
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.cost {
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-width: 0 1px 1px 0;
+}
+
+.card_body h3 a:hover {
+    color: var(--accent);
+}
+
+.filters,
+.profile_head,
+.my_course,
+.empty {
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+
+.card_students {
+    color: var(--accent2);
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
